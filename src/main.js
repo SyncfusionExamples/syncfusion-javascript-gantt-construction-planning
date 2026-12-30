@@ -258,16 +258,32 @@ document.getElementById('toggle-resource-view').addEventListener('change', (e) =
   toggleResourceView(getGantt(), e.target.checked);
 });
 
-const triggerExcelExport = () => getGantt().excelExport({ fileName: 'BIKUS-Riga-Office-Schedule.xlsx' });
-const triggerPdfExport = () => {
+const triggerExcelExport = () => {
   const gantt = getGantt();
-  gantt.hideColumn(['boqCode', 'Quantity', 'Done', 'Unit', 'Rate', 'Value'], 'field');
-  setTimeout(() => gantt.pdfExport({
-    fileName: 'BIKUS-Riga-Office-Schedule.pdf',
-    pageSize: 'A3',
-    pageOrientation: 'Landscape',
-    fitToWidthSettings: { isFitToWidth: true }
-  }), 250);
+  if (isScheduleVisible()) {
+    gantt.excelExport({ fileName: 'BIKUS-Riga-Office-Schedule.xlsx' });
+    return;
+  }
+  navigateTo('schedule');
+  setTimeout(() => getGantt().excelExport({ fileName: 'BIKUS-Riga-Office-Schedule.xlsx' }), 100);
+};
+const triggerPdfExport = () => {
+  const runPdfExport = () => {
+    const gantt = getGantt();
+    gantt.hideColumn(['boqCode', 'Quantity', 'Done', 'Unit', 'Rate', 'Value'], 'field');
+    setTimeout(() => gantt.pdfExport({
+      fileName: 'BIKUS-Riga-Office-Schedule.pdf',
+      pageSize: 'A3',
+      pageOrientation: 'Landscape',
+      fitToWidthSettings: { isFitToWidth: true }
+    }), 250);
+  };
+  if (isScheduleVisible()) {
+    runPdfExport();
+    return;
+  }
+  navigateTo('schedule');
+  setTimeout(runPdfExport, 100);
 };
 
 document.getElementById('quick-export-excel').addEventListener('click', triggerExcelExport);
