@@ -8,7 +8,7 @@ import { createGantt, buildGanttData, syncProgress, toggleBoqColumns, toggleReso
 import { createBoqGrid, createTaskViews, createResourceWeek } from './views.js';
 
 // Put your key in .env.local as VITE_SYNCFUSION_LICENSE_KEY (do not commit it).
-registerLicense(import.meta.env.VITE_SYNCFUSION_LICENSE_KEY || 'Ngo9BigBOggjHTQxAR8/V1JCaF5cX2tCf0x0THxbf1x3ZFRGal9TTnRYUiweQnxTdENiW3xecXRWRGJVV01zXUleZQ==');
+registerLicense(import.meta.env.VITE_SYNCFUSION_LICENSE_KEY || '');
 
 const toastEl = document.getElementById('toast-banner');
 let toastTimer = null;
