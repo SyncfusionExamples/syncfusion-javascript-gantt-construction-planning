@@ -1,0 +1,23 @@
+{
+  "name": "poc",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "node --test",
+    "dev": "vite",
+    "build": "vite build"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@syncfusion/ej2-gantt": "^36.1.30",
+    "@syncfusion/ej2-grids": "^36.1.32",
+    "@syncfusion/ej2-kanban": "^36.1.30",
+    "@syncfusion/ej2-tailwind3-theme": "^36.1.32",
+    "@syncfusion/ej2-treegrid": "^36.1.32",
+    "vite": "^8.4.6"
+  },
+  "type": "module"
+}

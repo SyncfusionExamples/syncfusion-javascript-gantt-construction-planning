@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BIKUS Construction Project Manager</title>
+</head>
+<body>
+  <div class="app-shell">
+    <div id="sidebar-backdrop" class="sidebar-backdrop" hidden></div>
+
+    <!-- Left Navigation Sidebar -->
+    <aside id="app-sidebar" class="sidebar" aria-label="Primary Navigation">
+      <div class="brand">
+        <div class="brand-mark">B</div>
+        <div class="brand-text">
+          <div class="brand-name">BIKUS PM</div>
+          <div class="brand-sub">Construction Suite</div>
+        </div>
+        <button id="mobile-nav-close" class="mobile-nav-close" aria-label="Close navigation">✕</button>
+      </div>
+
+      <div class="project-pill">
+        <div class="project-pill-label">ACTIVE PROJECT</div>
+        <div class="project-pill-title">Riga Commercial Office</div>
+        <div class="project-pill-meta">Riga, Latvia · EUR</div>
+      </div>
+
+      <nav class="nav-menu">
+        <button class="nav-item active" data-route="dashboard">
+          <span class="nav-icon">◫</span>
+          <span>Dashboard</span>
+        </button>
+        <button class="nav-item" data-route="schedule">
+          <span class="nav-icon">▤</span>
+          <span>Project Schedule</span>
+        </button>
+        <button class="nav-item" data-route="boq">
+          <span class="nav-icon">☰</span>
+          <span>BoQ Estimate</span>
+        </button>
+        <button class="nav-item" data-route="resources">
+          <span class="nav-icon">⚙</span>
+          <span>Resource Planning</span>
+          <span id="nav-conflict-badge" class="nav-badge" hidden>1</span>
+        </button>
+        <button class="nav-item" data-route="tasks">
+          <span class="nav-icon">✓</span>
+          <span>Task Management</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div>Syncfusion EJ2 v36.1</div>
+        <div class="muted">Presales Demonstration</div>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <div class="main-area">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button id="mobile-nav-toggle" class="mobile-nav-toggle" aria-label="Open navigation" aria-expanded="false" aria-controls="app-sidebar">
+            ☰
+          </button>
+          <div>
+            <div class="topbar-breadcrumb">BIKUS Construction / <span id="topbar-module">Dashboard</span></div>
+            <h1 id="page-title" class="page-title">Riga Commercial Office Construction</h1>
+          </div>
+        </div>
+        <div class="topbar-actions">
+          <span id="live-sync-chip" class="status-chip">Live Sync Enabled</span>
+          <button class="btn btn-secondary" id="quick-export-excel">Export Excel</button>
+          <button class="btn btn-primary" id="quick-export-pdf">Export PDF</button>
+        </div>
+      </header>
+
+      <div id="toast-banner" class="toast-banner" role="status" aria-live="polite" hidden></div>
+
+      <main class="content-area">
+        <!-- 1. DASHBOARD -->
+        <section id="view-dashboard" class="module-view active">
+          <div class="module-header">
+            <div>
+              <h2>Project Overview</h2>
+              <p class="module-desc">Real-time contract value, schedule health, resource conflicts, and field task status calculated from live project data.</p>
+            </div>
+            <div class="module-actions">
+              <button class="btn btn-primary" data-goto="schedule">View Project Schedule</button>
+              <button class="btn btn-secondary" data-goto="boq">Open BoQ Estimate</button>
+              <button class="btn btn-secondary" data-goto="resources">Manage Resources</button>
+              <button class="btn btn-secondary" data-goto="tasks">View Tasks</button>
+            </div>
+          </div>
+
+          <div id="kpi-grid" class="kpi-grid"></div>
+
+          <div class="dashboard-panels">
+            <div class="panel">
+              <div class="panel-header">
+                <h3>Schedule &amp; BoQ Milestones</h3>
+                <button class="btn-link" data-goto="boq">Go to BoQ →</button>
+              </div>
+              <div id="dashboard-boq-summary" class="summary-list"></div>
+            </div>
+            <div class="panel">
+              <div class="panel-header">
+                <h3>Attention Required</h3>
+                <button class="btn-link" data-goto="resources">Resolve Conflicts →</button>
+              </div>
+              <div id="dashboard-alerts" class="summary-list"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 2. PROJECT SCHEDULE (GANTT) -->
+        <section id="view-schedule" class="module-view">
+          <div class="module-header">
+            <div>
+              <h2>Project Schedule</h2>
+              <p class="module-desc">Construction phases, finish-to-start dependencies, working calendar with Latvian holidays, baselines, and critical path.</p>
+            </div>
+            <div class="module-actions">
+              <label class="toggle-pill">
+                <input type="checkbox" id="toggle-boq-cols" />
+                <span>Show BoQ Columns</span>
+              </label>
+              <label class="toggle-pill">
+                <input type="checkbox" id="toggle-resource-view" />
+                <span>Gantt Resource View</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="legend-bar">
+            <span><i class="legend-swatch swatch-current"></i> Current Schedule</span>
+            <span><i class="legend-swatch swatch-baseline"></i> Original Baseline</span>
+            <span><i class="legend-swatch swatch-critical"></i> Critical Path</span>
+            <span><i class="legend-swatch swatch-holiday"></i> Non-working Holidays</span>
+          </div>
+
+          <div class="panel panel-flush">
+            <div id="gantt"></div>
+          </div>
+        </section>
+
+        <!-- 3. BOQ ESTIMATE (TREEGRID) -->
+        <section id="view-boq" class="module-view">
+          <div class="module-header">
+            <div>
+              <h2>Bill of Quantities (BoQ) Estimate</h2>
+              <p class="module-desc">Click any <strong>Completed Qty</strong> cell or use the action buttons below. Updating completed quantities automatically syncs Gantt progress.</p>
+            </div>
+            <div class="module-actions">
+              <button class="btn btn-secondary" id="btn-edit-boq-qty">Update Completed Quantity</button>
+              <button class="btn btn-primary" id="btn-create-schedule-task">+ Create Schedule Task</button>
+            </div>
+          </div>
+
+          <div id="boq-selection-bar" class="selection-bar">
+            Select a BoQ work item row to update completed quantities or link it to the Project Schedule.
+          </div>
+
+          <div class="panel panel-flush">
+            <div id="boq"></div>
+          </div>
+        </section>
+
+        <!-- 4. RESOURCE PLANNING -->
+        <section id="view-resources" class="module-view">
+          <div class="module-header">
+            <div>
+              <h2>Resource Planning</h2>
+              <p class="module-desc">Weekly crew and heavy equipment allocation across <strong>Site A: Commercial Office Building</strong> and <strong>Site B: Warehouse Construction</strong>.</p>
+            </div>
+            <div class="module-actions">
+              <button class="btn btn-secondary" data-goto="schedule">Open Gantt Resource View</button>
+            </div>
+          </div>
+
+          <div id="resource-conflicts-host" class="conflicts-stack"></div>
+
+          <div class="panel panel-flush">
+            <div id="resources"></div>
+          </div>
+
+          <div class="legend-bar" style="margin-top:12px;">
+            <span><i class="legend-swatch" style="background:#dbeafe;border:1px solid #93c5fd;"></i> Assigned to Site</span>
+            <span><i class="legend-swatch" style="background:#fecaca;border:1px solid #f87171;"></i> Same-Day Double Booking Conflict</span>
+            <span><i class="legend-swatch" style="background:#fef3c7;border:1px solid #fbbf24;"></i> Scheduled Maintenance</span>
+            <span><i class="legend-swatch" style="background:#f1f5f9;border:1px solid #cbd5e1;"></i> Available</span>
+          </div>
+        </section>
+
+        <!-- 5. TASK MANAGEMENT (KANBAN + GRID) -->
+        <section id="view-tasks" class="module-view">
+          <div class="module-header">
+            <div>
+              <h2>Task Management</h2>
+              <p class="module-desc">Track site defects, inspections, and safety tasks. Drag cards in Kanban or edit inline in Grid — both views stay synchronized.</p>
+            </div>
+            <div class="module-actions">
+              <button class="btn btn-primary" id="btn-new-task">+ New Task</button>
+            </div>
+          </div>
+
+          <div class="tasks-toolbar">
+            <div class="view-switcher" role="tablist">
+              <button class="switch-btn active" data-task-view="kanban">Kanban View</button>
+              <button class="switch-btn" data-task-view="grid">Grid View</button>
+              <button class="switch-btn" data-task-view="split">Split View</button>
+            </div>
+            <div class="tasks-filters">
+              <input id="task-search" type="search" class="filter-input" placeholder="Search tasks, assignee, BoQ code..." />
+              <select id="task-priority-filter" class="filter-select">
+                <option value="All">All Priorities</option>
+                <option value="High">High Priority</option>
+                <option value="Normal">Normal Priority</option>
+                <option value="Low">Low Priority</option>
+              </select>
+            </div>
+          </div>
+
+          <div id="tasks-container" class="tasks-container mode-kanban">
+            <div id="kanban-wrap" class="panel panel-flush">
+              <div id="kanban"></div>
+            </div>
+            <div id="grid-wrap" class="panel panel-flush">
+              <div id="grid"></div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Syncfusion Gantt Taskbar Tooltip Template -->
+  <script id="ganttTaskbarTooltip" type="text/x-template">
+    <div class="gantt-tooltip">
+      <div class="gantt-tooltip-title">${TaskName} ${if(boqCode)}(${boqCode})${/if}</div>
+      <div><strong>Duration:</strong> ${Duration} days</div>
+      <div><strong>Progress:</strong> ${Progress}%</div>
+      ${if(Value)}<div><strong>Contract Value:</strong> €${Value}</div>${/if}
+    </div>
+  </script>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
